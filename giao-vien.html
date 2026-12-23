@@ -274,6 +274,18 @@
     .tbl-wrap tr { border-bottom: 1px solid var(--line); padding: 6px 0; } .tbl-wrap td { border: 0; padding: 3px 10px; text-align: left; }
     .tbl-wrap td[data-l]::before { content: attr(data-l) ": "; color: var(--muted); font-size: .85em; }
   }
+  /* live progress */
+  body.on-live #chips, body.on-live #batch, body.on-live #ai-all, body.on-live #csv, body.on-live #reload, body.on-live label:has(> #f-grp), body.on-live label:has(> #f-cls) { display: none; }
+  .lv-top { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 0 0 10px; } .lv-top .chips { margin: 0; } .lv-top #lv-st { font-size: .86em; color: var(--ink-2); min-height: 0; margin: 0; } .lv-top #lv-st.err { color: var(--bad); }
+  .lvt td small.lv-two { color: var(--orange-ink); } .lv-top label { font-size: .86em; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+  .chip.on { background: var(--good-soft); color: var(--good); }
+  table.lvt td small { display: block; color: var(--ink-2); font-size: .86em; } table.lvt td { vertical-align: middle; } .lv-w { min-width: 220px; } .lv-w b { font-weight: 600; }
+  .lv-bar { display: block; height: 6px; border-radius: 99px; background: var(--purple-soft); overflow: hidden; margin-top: 5px; min-width: 110px; } .lv-bar i { display: block; height: 100%; background: var(--purple); } .lv-bar.or i { background: var(--orange); }
+  .lv-s { font-weight: 700; font-size: .92em; white-space: nowrap; } .lv-s::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: var(--muted); } .lv-s.on { color: var(--good); } .lv-s.on::before { background: var(--good); } .lv-s.lost { color: var(--orange-ink); } .lv-s.lost::before { background: var(--orange); } .lv-s.off { color: var(--ink-2); }
+  .lv-x > td { background: var(--surface-3); } .lv-more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 10px 24px; } .lv-more h4 { margin: 4px 0 6px; font-size: .95em; color: var(--purple); } .lv-more p { margin: 0 0 8px; } .lv-more table td { padding: 5px 8px; }
+  .lv-q { white-space: nowrap; } .lv-q i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 3px; background: var(--line); } .lv-q .ok { background: var(--good); } .lv-q .no { background: var(--bad); }
+  .lv-ts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin-bottom: 10px; } .lv-t { border: 1px solid var(--line); border-radius: 8px; padding: 5px 9px; background: var(--surface); font-size: .88em; } .lv-t.sent { border-color: var(--good); background: var(--good-soft); } .lv-t.draft { border-color: var(--orange); background: var(--orange-soft); }
+  @media (max-width: 720px) { .lv-w { min-width: 0; } .lv-q i { width: 10px; } }
 </style>
 </head>
 <body class="locked">
@@ -290,7 +302,7 @@
 <div class="wrap">
   <p class="eyebrow">Academic Writing · Bài luận từng bước</p>
   <h1>Bài luận của học viên</h1>
-  <p class="sub">Chỉ lưu các bài tự viết; bài chọn đáp án không lưu. Mỗi bài kèm nhật ký quá trình viết và bảng quét AI 3 lớp (chỉ giáo viên thấy).</p>
+  <p class="sub">Theo dõi lớp: ai đang học, đang ở phần nào, làm đến đâu. Mỗi bài tự viết kèm nhật ký quá trình viết và bảng quét AI 3 lớp (chỉ giáo viên thấy).</p>
 
   <div id="login" class="card login">
     <label class="field">Tên giáo viên<input id="u" type="text" autocomplete="username"></label>
@@ -327,8 +339,13 @@
     <p class="batch hide" id="batch" aria-live="polite"></p>
   </div>
 
-  <section class="sheet" id="tien-do" data-group="THEO DÕI" data-title="Tiến độ theo học viên">
-    <h2>Tiến độ theo học viên</h2>
+  <section class="sheet" id="theo-doi" data-group="THEO DÕI" data-title="Theo dõi lớp">
+    <h2>Theo dõi lớp</h2>
+    <div class="lv-top"><label>Mã lớp<select id="lv-cls"></select></label><div class="chips" id="lv-chips"></div><p id="lv-st" aria-live="off"></p><button class="btn" id="lv-csv" type="button">Tải CSV tiến độ</button></div>
+    <div id="lv-tbl" class="tbl-wrap"></div>
+  </section>
+  <section class="sheet" id="tien-do" data-title="Bài nộp theo học viên">
+    <h2>Bài nộp theo học viên</h2>
     <div id="t-prog" class="tbl-wrap"></div>
   </section>
   <section class="sheet" id="bai-nop" data-title="Bài nộp">
@@ -345,10 +362,25 @@
   <section class="sheet" id="cach-dung" data-group="HƯỚNG DẪN" data-title="Cách dùng trang">
     <h2>Cách dùng trang</h2>
     <div class="guide">
+      <div class="card"><h3>Theo dõi lớp</h3><ul>
+        <li>Học viên mở trang phải nhập họ tên; mỗi người một dòng trong một mã lớp; dùng cả máy tính và điện thoại thì gộp theo họ tên. Hai người trùng họ tên cũng bị gộp: bảng báo khi 2 máy mở cùng lúc.</li>
+        <li>Bảng tự làm mới mỗi 10 giây: phần đang mở, đang đọc hay làm trắc nghiệm hay viết, số câu đã làm và tỉ lệ đúng, số bài đã nộp, thời gian học.</li>
+        <li>Bấm tên: xem từng phần, từng câu đúng sai, số từ từng bài viết. <b>Có nháp</b>: có chữ trong ô viết nhưng chưa nộp dưới mã này.</li>
+        <li><b>Đang học</b>: có tín hiệu trong 2,5 phút. <b>Mất tín hiệu</b>: 2,5 đến 15 phút. <b>Đã rời</b>: trên 15 phút. Mở trang mà không thao tác 10 phút thì trang ngừng gửi tín hiệu.</li>
+        <li>Học viên tự nhập tên nên bảng này không thay cho điểm danh.</li>
+        <li>Lớp ghi theo mã đang mở. Mở mã mới: thời gian học và số thao tác bị chặn tính lại từ 0; kết quả trắc nghiệm giữ nguyên.</li>
+        <li>Nội dung bản nháp không gửi về; giáo viên chỉ đọc được bài sau khi học viên bấm Nộp bài.</li></ul></div>
+      <div class="card"><h3>Chống sao chép, dán, chụp</h3><ul>
+        <li>Áp dụng cả hai bản: không bôi đen, sao chép, bấm chuột phải, in; ô viết chỉ nhận dán tối đa 5 ký tự.</li>
+        <li>Phím chụp màn hình, chạm 3 ngón, chuyển tab hay ứng dụng: trang bị che. Số lần chụp bằng phím hoặc 3 ngón và số lần rời trang được ghi lại.</li>
+        <li>Tên học viên, mã lớp và giờ chạy chìm khắp trang.</li>
+        <li>Giới hạn: trang web không khoá và không đếm được nút chụp của điện thoại, quay màn hình hay máy khác chụp lại. Số chụp bằng 0 trên điện thoại không có nghĩa là không chụp; khi đó dựa vào tên in chìm trên ảnh.</li>
+        <li>Giáo viên đăng nhập ở đây thì trang học trên cùng trình duyệt chuyển sang <b>chế độ giáo viên</b> 12 giờ: không chặn sao chép, không tính tiến độ.</li></ul></div>
       <div class="card"><h3>Học viên nộp ở đâu</h3><ul>
-        <li>Trang học: <a href="./" target="_blank" rel="noopener">Bài luận từng bước</a>.</li>
+        <li>Trang học: <a href="./" target="_blank" rel="noopener">bản máy tính</a> và <a href="https://levienlanhuongk84.github.io/academic-writing-essay-step-by-step-mobile/" target="_blank" rel="noopener">bản điện thoại</a>, chung mã lớp, bài nộp đều về trang này.</li>
+        <li>Mỗi máy tự nhớ bài của máy đó: nháp, bài đã nộp và số lần nộp không chuyển giữa máy tính và điện thoại.</li>
         <li>Nút <b>Nộp bài</b> dưới 21 bài tự viết: dàn ý, thesis, mở bài, thân bài, kết bài (sheet 1, mỗi loại 3 đề) và 6 bài luận trọn vẹn (sheet 2, mỗi dạng 1 đề).</li>
-        <li>Lần đầu nộp: nhập họ tên, máy tự nhớ (dùng chung tên với trang Câu và đoạn văn từng bước).</li>
+        <li>Họ tên nhập lúc vào học, máy tự nhớ (dùng chung tên với trang Câu và đoạn văn từng bước).</li>
         <li>Mã lớp tự điền: luôn là mã mới nhất giáo viên mở ở trang này; học viên không tự gõ hay chọn lớp.</li>
         <li>Nộp lại cùng mã: cập nhật bài cũ, đếm số lần nộp, tối đa theo mức giáo viên đặt.</li></ul></div>
       <div class="card"><h3>Mã lớp</h3><ul>
@@ -441,7 +473,7 @@
 </script>
 <script>
 (function () {
-  const API = {"url": "https://wowhsxnzfetirqpbqxka.supabase.co/rest/v1/rpc/awe_api", "key": "sb_publishable_B2Jpfm0-Z7C-RBrnYa_OuA_DwD-n4yk"}, TASKS = ["es-ol-1", "es-ol-2", "es-ol-3", "es-th-1", "es-th-2", "es-th-3", "es-in-1", "es-in-2", "es-in-3", "es-bd-1", "es-bd-2", "es-bd-3", "es-cl-1", "es-cl-2", "es-cl-3", "es-opinion-1", "es-discussion-1", "es-advdis-1", "es-problem-1", "es-cause-1", "es-twopart-1"];
+  const API = {"url": "https://wowhsxnzfetirqpbqxka.supabase.co/rest/v1/rpc/awe_api", "key": "sb_publishable_B2Jpfm0-Z7C-RBrnYa_OuA_DwD-n4yk"}, TASKS = ["es-ol-1", "es-ol-2", "es-ol-3", "es-th-1", "es-th-2", "es-th-3", "es-in-1", "es-in-2", "es-in-3", "es-bd-1", "es-bd-2", "es-bd-3", "es-cl-1", "es-cl-2", "es-cl-3", "es-opinion-1", "es-discussion-1", "es-advdis-1", "es-problem-1", "es-cause-1", "es-twopart-1"], PARTS = [{"id": "es-cau-truc", "t": "Từ đoạn văn đến bài luận", "n": 10}, {"id": "es-buoc-1", "t": "Bước 1 · Phân tích đề", "n": 10}, {"id": "es-buoc-2", "t": "Bước 2 · Lên ý và lập dàn ý", "n": 10}, {"id": "es-buoc-3", "t": "Bước 3 · Viết mở bài và thesis", "n": 10}, {"id": "es-buoc-4", "t": "Bước 4 · Viết đoạn thân bài", "n": 10}, {"id": "es-buoc-5", "t": "Bước 5 · Viết kết bài", "n": 10}, {"id": "es-buoc-6", "t": "Bước 6 · Soát và sửa bài", "n": 10}, {"id": "es-mau", "t": "Bài luận mẫu tô màu", "n": 10}, {"id": "dg-nhan-dien", "t": "Nhận diện dạng bài", "n": 10}, {"id": "dg-opinion", "t": "Dạng 1 · Quan điểm (Opinion)", "n": 10}, {"id": "dg-discussion", "t": "Dạng 2 · Thảo luận (Discussion)", "n": 10}, {"id": "dg-advdis", "t": "Dạng 3 · Lợi – hại (Advantages – Disadvantages)", "n": 10}, {"id": "dg-problem", "t": "Dạng 4 · Vấn đề – giải pháp (Problem – Solution)", "n": 10}, {"id": "dg-cause", "t": "Dạng 5 · Nguyên nhân – kết quả (Cause – Effect)", "n": 10}, {"id": "dg-twopart", "t": "Dạng 6 · Câu hỏi kép (Two-part question)", "n": 10}];
   const GROUPS = [['es-ol', 'Dàn ý'], ['es-th', 'Thesis'], ['es-in', 'Mở bài'], ['es-bd', 'Thân bài'], ['es-cl', 'Kết bài'], ['essay', 'Bài luận']];
   const TYPES = { opinion: 'Quan điểm', discussion: 'Thảo luận hai quan điểm', advdis: 'Lợi – hại', problem: 'Vấn đề – giải pháp', cause: 'Nguyên nhân – hệ quả', twopart: 'Câu hỏi kép' };
   const $ = s => document.querySelector(s);
@@ -468,11 +500,11 @@
     $('#lerr').textContent = ''; cred = { user: $('#u').value.trim(), password: $('#pw').value };
     if (!cred.user || !cred.password) { $('#lerr').textContent = 'Nhập tên và mật khẩu.'; return; }
     $('#go').disabled = true;
-    try { const j = await call({ action: 'login' }); role = j.role; $('#login').classList.add('hide'); $('#tools').classList.remove('hide'); document.body.classList.remove('locked'); await load(); }
+    try { const j = await call({ action: 'login' }); role = j.role; $('#login').classList.add('hide'); $('#tools').classList.remove('hide'); document.body.classList.remove('locked'); try { localStorage.setItem('awe:gv', Date.now() + 12 * 3600e3); } catch (e) {} await load(); }
     catch (e) { cred = null; $('#lerr').textContent = e.message; }
     finally { $('#go').disabled = false; }
   };
-  $('#out').onclick = () => { cred = null; rows = []; $('#pw').value = ''; $('#tools').classList.add('hide'); $('#login').classList.remove('hide'); document.body.classList.add('locked'); $('#t-prog').innerHTML = $('#t-list').innerHTML = ''; };
+  $('#out').onclick = () => { cred = null; rows = []; try { localStorage.removeItem('awe:gv'); } catch (e) {} LIVE.rows = []; LIVE.at = 0; LIVE.next = 0; LIVE.open.clear(); lvCode = null; $('#lv-tbl').innerHTML = $('#lv-chips').innerHTML = ''; $('#pw').value = ''; $('#tools').classList.add('hide'); $('#login').classList.remove('hide'); document.body.classList.add('locked'); $('#t-prog').innerHTML = $('#t-list').innerHTML = ''; };
   $('#reload').onclick = () => load();
   $('#ai-all').onclick = async () => {
     const todo = filtered().filter(r => (!r.ai || r.aiStale) && !r.aiPending); if (!todo.length) return;
@@ -512,14 +544,14 @@
   }
   function drawCode(j) {
     const c = j.code || '', h = j.history || [];
-    knownCodes = [...new Set([c, ...h.map(x => x.code)].filter(Boolean))]; fillCls();
+    knownCodes = [...new Set([c, ...h.map(x => x.code)].filter(Boolean))]; fillCls(); liveCodes(c);
     $('#cc-cur').textContent = c || 'Đang đóng: học viên chưa nộp được';
     $('#cc-cur').classList.toggle('off', !c);
     $('#cc-lim').textContent = c ? `· tối đa ${j.maxAttempts} lần nộp mỗi bài` : '';
     $('#cc-max').value = String(j.maxAttempts || 3);
     $('#cc-hist').innerHTML = h.length ? '<span class="muted">Đã dùng:</span>' + h.map(x => `<button type="button" data-c="${esc(x.code)}" class="${x.code === c ? 'cur' : ''}" title="Mở ${when(x.at)}${x.by ? ' · ' + esc(x.by) : ''}">${esc(x.code)}</button>`).join('') : '';
     document.querySelectorAll('#cc-hist button').forEach(b => b.onclick = () => {
-      $('#f-cls').value = b.dataset.c; render();
+      $('#f-cls').value = $('#lv-cls').value = b.dataset.c; render(); LIVE.next = 0;
     });
   }
   async function loadCode() { try { drawCode(await call({ action: 'get_code' })); } catch (e) { $('#cc-st').textContent = e.message; $('#cc-st').className = 'st err'; } }
@@ -869,6 +901,110 @@
     try { await call({ action: 'delete', ids: [Number(b.dataset.id)] }); rows = rows.filter(r => r.id !== Number(b.dataset.id)); render(); }
     catch (er) { alert(er.message); b.disabled = false; }
   });
+  /* ====================== live progress of the class (awe_live) · included inside the script of giao-vien.html by build.py ======================
+     One line per learner and class code; a learner on a phone and a computer is merged. Refreshes every 10 seconds while the sheet is open. */
+  const LIVE = { rows: [], open: new Set(), at: 0, busy: false, err: '' };
+  const NQ = PARTS.reduce((a, p) => a + p.n, 0), ON = 150;
+  const taskT = id => { const g = GROUPS.find(x => id.startsWith(x[0] + '-')); if (g) return g[1] + ' đề ' + num(id); const m = id.match(/^es-(\w+)-1$/); return 'Bài luận ' + (m && TYPES[m[1]] ? TYPES[m[1]] : ''); };
+  const partT = id => { const p = PARTS.find(x => x.id === id); return p ? p.t : ''; };
+  const span = s => s == null ? '' : s < 90 ? Math.max(0, Math.round(s)) + ' giây' : s < 5400 ? Math.round(s / 60) + ' phút' : s < 129600 ? Math.round(s / 3600) + ' giờ' : Math.round(s / 86400) + ' ngày';
+  const mins = s => s < 60 ? (s ? '< 1 phút' : '0') : s < 3600 ? Math.round(s / 60) + ' phút' : Math.floor(s / 3600) + ' giờ ' + Math.round(s % 3600 / 60) + ' phút';
+  const DEV = { pc: 'Máy tính', phone: 'Điện thoại' };
+  async function liveCall(body) {
+    const r = await fetch(API.url.replace(/awe_api$/, 'awe_live'), { method: 'POST', headers: { apikey: API.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ p: Object.assign({}, cred, body) }), signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined });
+    const j = await r.json().catch(() => null);
+    if (!r.ok || !j) throw new Error((j && (j.message || j.error)) || 'HTTP ' + r.status);
+    if (!j.ok) throw new Error(j.error === 'wrong name or password' ? 'Sai tên hoặc mật khẩu.' : j.error);
+    return j;
+  }
+  function liveMerge(list) {
+    const by = new Map();
+    list.slice().sort((a, b) => a.ago - b.ago).forEach(r => {   /* the latest report first: it says where the learner is now */
+      const k = r.nameNorm + '|' + r.cls, o = by.get(k);
+      if (!o) { by.set(k, Object.assign({}, r, { ids: [r.id], devs: [r.device], names: [r.name], live: r.ago <= ON ? 1 : 0, sets: Object.assign({}, r.sets), wr: Object.assign({}, r.wr), ev: Object.assign({ copy: 0, paste: 0, away: 0, shot: 0 }, r.ev) })); return; }
+      o.ids.push(r.id); if (!o.names.includes(r.name)) o.names.push(r.name); if (r.ago <= ON) o.live++; if (!o.devs.includes(r.device)) o.devs.push(r.device);
+      Object.entries(r.sets || {}).forEach(([s, v]) => { const a = o.sets[s] || ''; o.sets[s] = Array.from({ length: Math.max(a.length, v.length) }, (_, i) => a[i] && a[i] !== '-' ? a[i] : v[i] || '-').join(''); });
+      Object.entries(r.wr || {}).forEach(([t, n]) => { o.wr[t] = Math.max(o.wr[t] || 0, n); });
+      Object.keys(o.ev).forEach(e => { o.ev[e] += (r.ev || {})[e] || 0; });
+      o.act += r.act; o.logins += r.logins; if (r.firstAt < o.firstAt) o.firstAt = r.firstAt; o.sent = [...new Set([...(o.sent || []), ...(r.sent || [])])];
+    });
+    return [...by.values()].map(o => {
+      const v = PARTS.map(p => o.sets[p.id] || '').join('');
+      return Object.assign(o, { key: o.nameNorm + '|' + o.cls, done: (v.match(/[01]/g) || []).length, right: (v.match(/1/g) || []).length, sent: (o.sent || []).filter(t => TASKS.includes(t)),
+        drafts: Object.keys(o.wr).filter(t => TASKS.includes(t) && !(o.sent || []).includes(t)), state: o.ago <= ON ? 'on' : o.ago <= 900 ? 'lost' : 'off' });
+    });
+  }
+  const liveList = () => { const c = $('#lv-cls').value, q = norm($('#f-q').value), ord = { on: 0, lost: 1, off: 2 };
+    return liveMerge(LIVE.rows).filter(r => (!c || r.cls === c) && (!q || r.nameNorm.includes(q))).sort((a, b) => ord[a.state] - ord[b.state] || a.name.localeCompare(b.name, 'vi')); };
+  const liveWhere = r => {
+    const t = r.what === 'write' ? 'Đang viết ' + taskT(r.task) + (r.wr[r.task] ? ` (${r.wr[r.task]} từ)` : '') : r.what === 'quiz' ? 'Đang làm trắc nghiệm' : 'Đang đọc';
+    const p = partT(r.what === 'quiz' && partT(r.task) ? r.task : r.at) || 'Trang chủ';
+    return `<b>${esc(p)}</b><small>${r.state === 'on' ? esc(t) : 'Lần cuối: ' + esc(t.replace(/^Đang /, ''))}</small>`;
+  };
+  const liveBar = (v, n, c) => `<span class="lv-bar ${c || ''}"><i style="width:${n ? Math.round(v / n * 100) : 0}%"></i></span>`;
+  function liveMore(r) {
+    const sets = PARTS.map(p => { const v = r.sets[p.id] || '', d = (v.match(/[01]/g) || []).length, k = (v.match(/1/g) || []).length;
+      return `<tr><td>${esc(p.t)}</td><td class="n${d ? '' : ' zero'}">${d}/${p.n}</td><td class="n">${d ? k + ' đúng' : ''}</td><td class="lv-q">${Array.from({ length: p.n }, (_, i) => `<i class="${v[i] === '1' ? 'ok' : v[i] === '0' ? 'no' : ''}" title="Câu ${i + 1}${v[i] === '1' ? ': đúng' : v[i] === '0' ? ': sai' : ': chưa làm'}"></i>`).join('')}</td></tr>`; }).join('');
+    const tasks = TASKS.map(t => { const s = r.sent.includes(t), w = r.wr[t]; return `<span class="lv-t ${s ? 'sent' : w ? 'draft' : ''}">${esc(taskT(t))}<small>${s ? 'đã nộp' : w ? w + ' từ' : 'chưa làm'}</small></span>`; }).join('');
+    return `<div class="lv-more"><div><h4>Trắc nghiệm từng phần</h4><table><tbody>${sets}</tbody></table></div>
+      <div><h4>Bài tự viết</h4><div class="lv-ts">${tasks}</div><h4>Thao tác bị chặn</h4><p>Sao chép ${r.ev.copy} · dán ${r.ev.paste} · chụp màn hình ${r.ev.shot} · rời trang ${r.ev.away}</p>
+      <h4>Lượt học</h4><p>Vào lần đầu ${when(r.firstAt)} · ${r.logins} lượt đăng nhập · ${r.devs.map(d => DEV[d] || d).join(' + ')}</p>
+      <p><button class="btn" type="button" data-lv-sub="${esc(r.name)}">Xem bài nộp</button>${role === 'admin' ? ` <button class="btn del" type="button" data-lv-del="${r.ids.join(',')}">Xoá dòng theo dõi</button>` : ''}</p></div></div>`;
+  }
+  function liveDraw() {
+    const L = liveList(), n = s => L.filter(r => r.state === s).length, c = $('#lv-cls').value;
+    $('#lv-chips').innerHTML = `<span class="chip on"><b>${n('on')}</b> đang học</span><span class="chip"><b>${n('lost')}</b> mất tín hiệu</span><span class="chip"><b>${L.length}</b> đã đăng nhập</span>`
+      + `<span class="chip"><b>${L.filter(r => r.done >= NQ).length}</b> làm hết trắc nghiệm</span><span class="chip"><b>${L.filter(r => r.sent.length).length}</b> đã nộp bài viết</span>`
+      + `<span class="chip"><b>${L.filter(r => r.ev.copy + r.ev.paste + r.ev.shot).length}</b> có thao tác bị chặn</span>`;
+    $('#lv-st').textContent = LIVE.err ? 'Chưa cập nhật được: ' + LIVE.err : LIVE.at ? `Cập nhật ${p2(new Date(LIVE.at).getHours())}:${p2(new Date(LIVE.at).getMinutes())}:${p2(new Date(LIVE.at).getSeconds())}, tự làm mới mỗi 10 giây` : 'Đang tải…';
+    $('#lv-st').classList.toggle('err', !!LIVE.err);
+    if (!LIVE.at) return;
+    const S = { on: 'Đang học', lost: 'Mất tín hiệu', off: 'Đã rời' };
+    const keep = $('#lv-tbl').scrollLeft;
+    $('#lv-tbl').innerHTML = L.length ? `<table class="lvt"><thead><tr><th>Học viên</th><th>Lớp</th><th>Đang ở đâu</th><th>Trắc nghiệm</th><th>Bài tự viết</th><th>Thời gian học</th><th>Chép · dán · chụp</th><th>Tín hiệu cuối</th></tr></thead><tbody>`
+      + L.map(r => { const bad = r.ev.copy + r.ev.paste + r.ev.shot, op = LIVE.open.has(r.key);
+        return `<tr class="${r.state}"><td data-l="Học viên"><button class="namebtn" type="button" data-lv="${esc(r.key)}" aria-expanded="${op}">${esc(r.name)}</button><small>${r.devs.map(d => DEV[d] || d).join(' + ')}</small>${r.names.length > 1 || r.live > 1 ? `<small class="lv-two">${r.names.length > 1 ? 'Gộp các tên: ' + esc(r.names.join(', ')) : r.live + ' máy đang mở cùng lúc'}</small>` : ''}</td><td data-l="Lớp">${esc(r.cls || 'chưa có mã')}</td>
+          <td data-l="Đang ở đâu" class="lv-w">${liveWhere(r)}</td>
+          <td data-l="Trắc nghiệm"><b>${r.done}/${NQ}</b>${r.done ? ` · đúng ${Math.round(r.right / r.done * 100)}%` : ''}${liveBar(r.done, NQ)}</td>
+          <td data-l="Bài tự viết"><b>${r.sent.length}/${TASKS.length}</b> đã nộp${r.drafts.length ? ` · ${r.drafts.length} có nháp` : ''}${liveBar(r.sent.length, TASKS.length, 'or')}</td>
+          <td data-l="Thời gian học">${mins(r.act)}</td><td data-l="Chép · dán · chụp"><span class="${bad ? 'tag warn' : 'muted'}">${r.ev.copy} · ${r.ev.paste} · ${r.ev.shot}</span></td>
+          <td data-l="Tín hiệu cuối"><span class="lv-s ${r.state}">${S[r.state]}</span><small>${span(r.ago)} trước</small></td></tr>` + (op ? `<tr class="lv-x"><td colspan="8">${liveMore(r)}</td></tr>` : ''); }).join('') + '</tbody></table>'
+      : `<p class="muted">Chưa có học viên nào đăng nhập${c ? ' dưới mã ' + esc(c) : ''}. Danh sách tự hiện khi học viên mở trang và nhập tên.</p>`;
+    $('#lv-tbl').scrollLeft = keep;
+  }
+  async function liveLoad() {
+    if (LIVE.busy || !cred) return; LIVE.busy = true; const t0 = Date.now(); let stale = false;
+    try { const cls = $('#lv-cls').value, j = await liveCall({ action: 'list', cls }); if (cls !== $('#lv-cls').value) { stale = true; return; } LIVE.rows = j.rows || []; LIVE.err = ''; LIVE.at = Date.now(); } catch (e) { LIVE.err = e.message; } finally { LIVE.busy = false; LIVE.next = stale ? 0 : t0 + 10000; }
+    if (cred) liveDraw();
+  }
+  setInterval(() => {
+    const on = !!cred && $('#theo-doi').offsetParent !== null; document.body.classList.toggle('on-live', on);
+    if (on && !document.hidden && Date.now() >= (LIVE.next || 0)) liveLoad();
+  }, 500);
+  /* class codes of this sheet: the open one is chosen by itself; the other sheets keep their own filter */
+  let lvCode = null;
+  function liveCodes(code) {
+    const s = $('#lv-cls'), cur = s.value; s.innerHTML = '<option value="">Tất cả mã lớp</option>' + knownCodes.map(c => `<option>${esc(c)}</option>`).join('');
+    if (code && lvCode !== code) { s.value = code; LIVE.next = 0; } else s.value = cur;   /* submitting closed: stay on the class being watched */
+    lvCode = code;
+  }
+  $('#lv-cls').addEventListener('change', () => { LIVE.at = 0; LIVE.next = 0; LIVE.rows = []; liveDraw(); }); $('#f-q').addEventListener('input', liveDraw);
+  $('#lv-tbl').addEventListener('click', async e => {
+    const a = e.target.closest('[data-lv]'), s = e.target.closest('[data-lv-sub]'), d = e.target.closest('[data-lv-del]');
+    if (a) { const k = a.dataset.lv; LIVE.open.has(k) ? LIVE.open.delete(k) : LIVE.open.add(k); liveDraw(); }
+    if (s) { $('#f-q').value = s.dataset.lvSub; render(); openSheet('bai-nop'); }
+    if (d && confirm('Xoá dòng theo dõi này? Bài đã nộp vẫn giữ nguyên. Học viên mở lại trang thì dòng mới tự tạo.')) {
+      d.disabled = true; try { await liveCall({ action: 'delete', ids: d.dataset.lvDel.split(',').map(Number) }); await liveLoad(); } catch (er) { alert(er.message); d.disabled = false; }
+    }
+  });
+  $('#lv-csv').onclick = () => {
+    const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+    const head = ['Họ tên', 'Lớp', 'Trạng thái', 'Phần đang mở', 'Trắc nghiệm đã làm', 'Tổng câu', 'Số câu đúng', 'Bài viết đã nộp', 'Bài có nháp', 'Thời gian học (phút)', 'Sao chép', 'Dán', 'Chụp màn hình', 'Rời trang', 'Lượt đăng nhập', 'Thiết bị', 'Vào lần đầu', 'Tín hiệu cuối', ...PARTS.map(p => 'Đúng · ' + p.t)];
+    const lines = liveList().map(r => [r.name, r.cls, { on: 'Đang học', lost: 'Mất tín hiệu', off: 'Đã rời' }[r.state], partT(r.at) || 'Trang chủ', r.done, NQ, r.right, r.sent.length, r.drafts.length, Math.round(r.act / 60), r.ev.copy, r.ev.paste, r.ev.shot, r.ev.away, r.logins,
+      r.devs.map(d => DEV[d] || d).join(' + '), when(r.firstAt), when(r.updatedAt), ...PARTS.map(p => { const v = r.sets[p.id] || ''; return /[01]/.test(v) ? (v.match(/1/g) || []).length + ' trên ' + p.n : ''; })].map(q).join(','));
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + [head.map(q).join(','), ...lines].join('\r\n')], { type: 'text/csv;charset=utf-8' })); a.download = 'tien-do-bai-luan-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
+  };
+
   $('#csv').onclick = () => {
     const head = ['Nộp lúc', 'Nộp lần đầu', 'Họ tên', 'Lớp', 'Phần', 'Mã bài', 'Đề', 'Bài viết', 'Số từ', 'Số lần nộp', 'Mở đáp án trước khi nộp', 'Thời gian viết (giây)', 'Điểm AI /10', 'CHECK', 'Nhận xét AI', 'Điểm GV /10', 'Nhận xét GV', 'Quét AI', 'Bằng chứng quét', 'Cờ nghi AI'];
     const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
