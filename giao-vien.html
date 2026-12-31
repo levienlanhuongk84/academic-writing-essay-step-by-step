@@ -207,6 +207,45 @@
   .errs .glob { font-size: .78em; color: var(--bad); font-weight: 700; margin-left: 6px; }
   .errs del { color: var(--bad); } .errs ins { color: var(--good); text-decoration: none; font-weight: 500; }
   .fb2 { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+  /* 31/12 · detailed essay feedback (deep.js), used on the student pages and the teacher page */
+  .dp { container-type: inline-size; margin-bottom: 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .dp p { margin: 0; } .dp h6 { margin: 10px 0 6px; font: 700 14px/1.4 var(--font); color: var(--ink); }
+  .dp-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .dp-tabs button, .dp-views button { font: 600 14.5px/1.3 var(--font); color: var(--ink-2); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; padding: 9px 10px; min-height: 44px; cursor: pointer; }
+  .dp-tabs button { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; } .dp-tabs b { font-size: 18px; color: var(--purple-ink, var(--purple)); }
+  .dp-tabs [aria-selected="true"] { background: var(--purple-soft); border-color: var(--purple); color: var(--ink); }
+  .dp-views { display: flex; flex-wrap: wrap; gap: 6px; } .dp-views button { border-radius: 999px; padding: 6px 14px; } .dp-views span { margin-left: 4px; padding: 0 7px; border-radius: 999px; background: var(--bad-soft); color: var(--bad); }
+  .dp-views [aria-pressed="true"] { background: var(--purple); border-color: var(--purple); color: var(--surface); }
+  .dp button:focus-visible, .dp [data-i]:focus-visible, .dp-txt:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+  .dp-why { color: var(--ink-2); } .dp .dp-tp { margin: 0; }
+  .dp-subs { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
+  .dp-sub { display: grid; gap: 5px; align-content: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); --t: var(--good); } .dp-sub.m { --t: var(--orange-ink); } .dp-sub.b { --t: var(--bad); }
+  .dp-sub-h, .dp-card-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; } .dp-sub-h span { font-weight: 700; color: var(--t); }
+  .dp-bar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; } .dp-bar i { display: block; height: 100%; border-radius: 99px; background: var(--t); }
+  .dp-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+  .dp-essay { scroll-margin-top: 120px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); overflow: hidden; }
+  .dp-lbl { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); font-weight: 700; } .dp-lbl i { font: 500 13px/1.4 var(--font); padding: 0 7px; border-radius: 5px; color: var(--ink); } .dp-lbl i:first-of-type { margin-left: auto; }
+  .dp-txt { position: relative; padding: 12px 14px; max-height: 46vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; line-height: 1.75; color: var(--ink); }
+  .dp .dp-txt mark { padding: 1px 2px; border-radius: 4px; color: inherit; cursor: pointer; border-bottom: 2px solid; }
+  .dp mark.g, .dp-lbl i.g { background: var(--good-soft); border-color: var(--good) !important; } .dp mark.m, .dp-lbl i.m { background: var(--orange-soft); border-color: var(--orange-ink) !important; } .dp mark.b, .dp-lbl i.b { background: var(--bad-soft); border-color: var(--bad) !important; }
+  .dp mark.on, .dp-card.on, .dp-chip.on { box-shadow: 0 0 0 2px var(--purple); }
+  .dp-side, .dp-body, .dp-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; }
+  .dp-self { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; color: var(--ink-2); }
+  .dp-card { display: grid; gap: 5px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); } .dp-card[data-i], .dp-chip[data-i] { cursor: pointer; }
+  .dp-card small { font-weight: 400; color: var(--muted); font-size: 1em; }
+  .dp-lv { font-weight: 700; color: var(--good); } .partly > .dp-card-h .dp-lv { color: var(--orange-ink); } :is(.weak, .missing, .bad) > .dp-card-h .dp-lv { color: var(--bad); }
+  .dp-idea { font-weight: 600; } .dp-q { color: var(--ink-2); font-style: italic; overflow-wrap: anywhere; } .dp-ex { font-style: italic; }
+  .dp-chk { display: flex; flex-wrap: wrap; gap: 4px 14px; font-weight: 600; } .dp-chk .ok { color: var(--good); } .dp-chk .no { color: var(--bad); }
+  .dp-hid { display: none; padding: 7px 10px; border-radius: 8px; background: var(--good-soft); overflow-wrap: anywhere; } .dp-body.rev .dp-hid { display: block; }
+  .dp del { color: var(--bad); } .dp ins { color: var(--good); text-decoration: none; font-weight: 600; }
+  .dp-chips { display: flex; flex-wrap: wrap; gap: 6px; } .dp-chip { padding: 4px 11px; border-radius: 999px; background: var(--good-soft); overflow-wrap: anywhere; } .dp-chip.m { background: var(--orange-soft); } .dp-chip.b { background: var(--bad-soft); } .dp-chip small { font-size: .92em; color: var(--ink-2); }
+  .dp-none { color: var(--ink-2); }
+  @container (min-width: 740px) { .dp-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .dp-essay { position: sticky; top: 12px; } .dp-txt { max-height: calc(100vh - 110px); } }
+  @media (max-width: 760px) { .aws-more-b { padding: 8px 8px 12px; } }
+  @container (max-width: 620px) { .dp-tabs { grid-template-columns: 1fr 1fr; } .dp-txt { max-height: 38vh; } }
+
+  .aws-tp { list-style: none; padding: 0; } .aws-tp .ok { color: var(--good); } .aws-tp .no { color: var(--bad); } .dp .aws-code { font-weight: 700; color: var(--purple); }
   .fb2 h5 { margin: 0 0 3px; font-size: .8em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
   .fb2 ul { margin: 0; padding-left: 18px; font-size: .9em; }
   .rew { white-space: pre-wrap; font-size: .92em; padding: 8px 10px; border-left: 3px solid var(--good); background: var(--good-soft); border-radius: 0 8px 8px 0; }
@@ -639,6 +678,153 @@
         <div class="ans">${(r.answer || []).map(a => `<div>${a.label ? `<span class="lb">${esc(a.label)}</span>` : ''}${a.text ? esc(a.text) : '<span class="empty">(để trống)</span>'}</div>`).join('')}</div>
         ${markHtml(r)}</div>`;
   }
+  /* Detailed essay feedback (31/12): 4 criterion tabs with sub-criteria, the argument map, cohesion views and vocabulary,
+   beside the submitted essay with the quoted words marked. Data: ai.detail + ai.subs from awe_ai_mark (version 3).
+   Shared by the student pages (submit.js) and the teacher page. AWE_DEEP.html(ai, essay, open) → string · AWE_DEEP.bind(root, onReveal) */
+window.AWE_DEEP = (function () {
+  const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const CR = { TF: 'Đáp ứng đề', OC: 'Mạch lạc và liên kết', LR: 'Từ vựng', GR: 'Ngữ pháp' };
+  const SUB = { TF: { task: 'Trả lời đúng yêu cầu đề', position: 'Quan điểm, câu trả lời', ideas: 'Phát triển ý' },
+    OC: { flow: 'Mạch văn', refs: 'Từ quy chiếu', links: 'Từ nối', paras: 'Chia đoạn' },
+    LR: { range: 'Độ phong phú', choice: 'Chọn từ, kết hợp từ', topic: 'Từ theo chủ đề', forms: 'Chính tả, dạng từ' },
+    GR: { range: 'Đa dạng cấu trúc', accuracy: 'Độ chính xác' } };
+  const KIND = { intro: 'Mở bài', topic: 'Câu chủ đề', conclusion: 'Kết bài' };
+  const LEVEL = { good: 'Tốt', partly: 'Cần bổ sung', weak: 'Còn yếu', missing: 'Còn thiếu' };
+  const LRC = ['SP', 'WF', 'WW', 'REP', 'REG', 'COL'];
+  const word = b => b >= 8 ? 'Tốt' : b >= 6 ? 'Khá' : b >= 5 ? 'Trung bình' : 'Cần sửa nhiều', tone = b => b >= 8 ? 'g' : b >= 6 ? 'm' : 'b';
+  const has = a => !!(a && a.detail && Array.isArray(a.detail.parts) && a.detail.parts.length);
+
+  /* find a quote in the essay: any spacing, straight or curly quotes, whole words; the exact capital letters first */
+  function find(text, q) {
+    q = String(q || '').trim(); if (!q) return [];
+    const src = q.split(/\s+/).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/['‘’`]/g, "['‘’`]").replace(/["“”]/g, '["“”]')).join('\\s+');
+    const L = /[\p{L}\p{N}]/u, run = fl => {   /* no lookbehind: iPhones before iOS 16.4 do not know it */
+      const re = new RegExp(src, fl), out = []; let m;
+      while ((m = re.exec(text)) && out.length < 40) {
+        const a = m.index, b = a + m[0].length;
+        if (!(L.test(q[0]) && a && L.test(text[a - 1])) && !(L.test(q[q.length - 1]) && b < text.length && L.test(text[b]))) out.push([a, b]);
+        re.lastIndex = a + 1;
+      }
+      return out;
+    };
+    const x = run('gu'); return x.length ? x : run('giu');
+  }
+  /* marks: [{q, c: class, i: card number, all, sure}] in the order of the essay → HTML. Marks never overlap. Words that occur several times
+     are placed between their neighbours in the list; an error (sure) that still fits in two places is left unmarked rather than marked wrongly */
+  function paint(text, marks) {
+    const used = [], hits = marks.map(m => find(text, m.q)), at = hits.map(h => h.length === 1 ? h[0][0] : -1), clash = (a, b) => used.some(u => a < u.b && b > u.a);
+    const put = (m, [a, b]) => used.push({ a, b, c: m.c, i: m.i });
+    marks.forEach((m, k) => { if (m.all) hits[k].forEach(h => { if (!clash(h[0], h[1])) put(m, h); }); else if (hits[k].length === 1 && !clash(hits[k][0][0], hits[k][0][1])) put(m, hits[k][0]); });
+    marks.forEach((m, k) => {
+      if (m.all || hits[k].length < 2) return;
+      let lo = -1, hi = Infinity;
+      for (let j = k - 1; j >= 0; j--) if (at[j] >= 0) { lo = at[j]; break; }
+      for (let j = k + 1; j < at.length; j++) if (at[j] > lo) { hi = at[j]; break; }
+      const free = hits[k].filter(([a, b]) => !clash(a, b)), near = free.filter(([a]) => a >= lo && a <= hi);
+      const h = near.length === 1 || (near.length && !m.sure) ? near[0] : m.sure ? null : free[0];
+      if (h) { put(m, h); at[k] = h[0]; }
+    });
+    used.sort((x, y) => x.a - y.a);
+    let h = '', p = 0;
+    used.forEach(u => { h += esc(text.slice(p, u.a)) + `<mark class="${u.c}"${u.i != null ? ` data-i="${u.i}"` : ''}>${esc(text.slice(u.a, u.b))}</mark>`; p = u.b; });
+    return h + esc(text.slice(p));
+  }
+  const hid = (label, x) => x ? `<div class="dp-hid"><b>${label}</b> ${esc(x)}</div>` : '';
+  const note = x => (x.note_vi ? `<p>${esc(x.note_vi)}</p>` : '') + (x.fix_vi ? `<p class="dp-fix"><b>Cách cải thiện:</b> ${esc(x.fix_vi)}</p>` : '');
+  const none = t => `<p class="dp-none">${t}</p>`;
+
+  function subs(a, c) {
+    const xs = (a.subs || {})[c] || []; if (!xs.length) return '';
+    return '<div class="dp-subs">' + xs.map(s => `<div class="dp-sub ${tone(s.band)}"><div class="dp-sub-h"><b>${SUB[c][s.k] || esc(s.k)}</b><span>${word(s.band)} · ${s.band}</span></div><div class="dp-bar" aria-hidden="true"><i style="width:${s.band * 10}%"></i></div>${note(s)}</div>`).join('') + '</div>';
+  }
+  function partCard(p, i, n) {
+    const f = p.kind === 'point' && p.level !== 'missing' ? '<div class="dp-chk">' + [['explain', 'Giải thích'], ['example', 'Ví dụ'], ['result', 'Kết quả']].map(([k, t]) => `<span class="${p[k] === true ? 'ok' : 'no'}">${p[k] === true ? '✓' : '✗'} ${t}</span>`).join('') + '</div>' : '';
+    return `<div class="dp-card ${p.level}" data-i="${i}" tabindex="0"><div class="dp-card-h"><b>${p.kind === 'point' ? 'Ý ' + n : KIND[p.kind] || ''}${p.para && (p.kind === 'topic' || p.kind === 'point') ? ` <small>· đoạn ${p.para}</small>` : ''}</b><span class="dp-lv">${LEVEL[p.level] || ''}</span></div>`
+      + (p.idea_vi ? `<p class="dp-idea">${esc(p.idea_vi)}</p>` : '') + (p.quote ? `<p class="dp-q">“${esc(p.quote)}”</p>` : '') + f
+      + (typeof p.over === 'string' && p.over ? `<p class="dp-fix"><b>Khái quát quá mức:</b> “${esc(p.over)}”</p>` : '') + note(p) + hid('Viết lại:', p.better) + '</div>';
+  }
+  const err = (e, i) => `<div class="dp-card bad" data-i="${i}" tabindex="0"><div class="dp-card-h"><b><span class="aws-code">${esc(e.code)}</span> ${esc(e.label || '')}</b>${e.global ? '<span class="dp-lv">Cản trở nghĩa</span>' : ''}</div><p class="dp-q">“${esc(e.quote)}”</p><div class="dp-hid"><del>${esc(e.quote)}</del> → <ins>${esc(e.correction)}</ins>${e.explain_vi ? `<br>${esc(e.explain_vi)}` : ''}</div></div>`;
+
+  /* every view = {k, t: tab label, n: count, cards, marks} */
+  function views(a, c) {
+    const d = a.detail, errs = a.errors || [], inEssay = errs.filter(e => e.quote);
+    if (c === 'TF') { let n = 0, last = null; return [{ k: 'map', t: 'Từng phần của bài', cards: '<div class="dp-cards">' + d.parts.map((p, i) => { if (p.kind === 'point') { n++; } return partCard(p, i, n); }).join('') + '</div>',
+      marks: d.parts.map((p, i) => ({ q: p.quote, c: p.level === 'good' ? 'g' : p.level === 'partly' ? 'm' : 'b', i })) }]; }
+    if (c === 'OC') {
+      const fl = d.flow || [], rf = d.refs || [], lk = d.links || [], tp = d.parts.filter(p => p.kind === 'topic' || p.kind === 'intro' || p.kind === 'conclusion');
+      const chips = (xs, f) => '<div class="dp-chips">' + xs.map(f).join('') + '</div>';
+      const badCard = (x, i, t) => `<div class="dp-card bad" data-i="${i}" tabindex="0"><div class="dp-card-h"><b>“${esc(x.quote)}”</b><span class="dp-lv">${t}</span></div>${x.to ? `<p>Chỉ: ${esc(x.to)}</p>` : ''}${note(x)}${hid('Sửa:', x.better)}</div>`;
+      const two = (xs, okT, badT, f) => { const b = xs.map((x, i) => x.ok === false ? badCard(x, i, badT) : '').join(''), g = xs.map((x, i) => x.ok === false ? '' : f(x, i)).join('');
+        return (b ? `<div class="dp-cards">${b}</div>` : '') + (g ? `<h6>${okT}</h6><div class="dp-chips">${g}</div>` : ''); };
+      return [
+        { k: 'flow', t: 'Mạch văn', n: fl.length, cards: fl.length ? '<div class="dp-cards">' + fl.map((x, i) => badCard(x, i, 'Đứt mạch')).join('') + '</div>' : none('AI chưa thấy chỗ nào đứt mạch rõ.'), marks: fl.map((x, i) => ({ q: x.quote, c: 'b', i })) },
+        { k: 'refs', t: 'Từ quy chiếu', n: rf.filter(x => x.ok === false).length, cards: rf.length ? two(rf, 'Dùng rõ, đúng', 'Chưa rõ chỉ gì', (x, i) => `<span class="dp-chip g" data-i="${i}" tabindex="0">${esc(x.quote)}${x.to ? ` <small>= ${esc(x.to)}</small>` : ''}</span>`) : none('Bài chưa dùng từ quy chiếu nào (it, this, they, these + danh từ…).'), marks: rf.map((x, i) => ({ q: x.quote, c: x.ok === false ? 'b' : 'g', i })) },
+        { k: 'links', t: 'Từ nối', n: lk.filter(x => x.ok === false).length, cards: lk.length ? two(lk, 'Dùng đúng', 'Dùng sai', (x, i) => `<span class="dp-chip g" data-i="${i}" tabindex="0">${esc(x.quote)}</span>`) : none('Bài chưa dùng từ nối nào.'), marks: lk.map((x, i) => ({ q: x.quote, c: x.ok === false ? 'b' : 'g', i })) },
+        { k: 'paras', t: 'Chia đoạn', cards: chips(tp, p => { const i = d.parts.indexOf(p); return `<span class="dp-chip ${p.level === 'good' ? 'g' : p.level === 'partly' ? 'm' : 'b'}" data-i="${i}" tabindex="0">${p.para ? `Đoạn ${p.para} <small>· ${KIND[p.kind]}: ${LEVEL[p.level]}</small>` : `${KIND[p.kind]}: ${LEVEL[p.level]}`}</span>`; }), marks: tp.map(p => ({ q: p.quote, c: p.level === 'good' ? 'g' : p.level === 'partly' ? 'm' : 'b', i: d.parts.indexOf(p) })) }];
+    }
+    if (c === 'LR') {
+      const v = d.vocab || {}, col = (v.collocations || []).filter(x => !(v.repeated || []).some(r => r.word.toLowerCase() === x.toLowerCase())), top = (v.topic || []).filter(x => !col.includes(x) && !(v.repeated || []).some(r => r.word.toLowerCase() === x.toLowerCase())), rep = v.repeated || [], learn = v.learn || [], le = inEssay.filter(e => LRC.includes(e.code));
+      const good = col.concat(top), ch = (xs, o) => '<div class="dp-chips">' + xs.map((x, i) => `<span class="dp-chip g" data-i="${o + i}" tabindex="0">${esc(x)}</span>`).join('') + '</div>';
+      return [
+        { k: 'used', t: 'Từ đã dùng', cards: (col.length ? `<h6>Kết hợp từ dùng đúng</h6>${ch(col, 0)}` : '') + (top.length ? `<h6>Từ theo chủ đề</h6>${ch(top, col.length)}` : '')
+            + (rep.length ? '<h6>Từ lặp nhiều</h6><div class="dp-cards">' + rep.map((x, i) => `<div class="dp-card partly" data-i="${good.length + i}" tabindex="0"><div class="dp-card-h"><b>${esc(x.word)}</b><span class="dp-lv">${x.n} lần</span></div>${x.instead ? `<p><b>Thay bằng:</b> ${esc(x.instead)}</p>` : ''}</div>`).join('') + '</div>' : '') || none('Chưa có dữ liệu.'),
+          marks: rep.map((x, i) => ({ q: x.word, c: 'm', i: good.length + i, all: true })).concat(good.map((q, i) => ({ q, c: 'g', i }))) },
+        { k: 'err', t: 'Lỗi dùng từ', n: le.length, cards: le.length ? '<div class="dp-cards">' + le.map(err).join('') + '</div>' : none('Không có lỗi dùng từ hay chính tả.'), marks: le.map((e, i) => ({ q: e.quote, c: 'b', i, sure: true })) },
+        { k: 'learn', t: 'Từ nên học thêm', cards: learn.length ? '<div class="dp-cards">' + learn.map(x => `<div class="dp-card"><div class="dp-card-h"><b>${esc(x.word)}</b><span>${esc(x.vi)}</span></div><p>${esc(x.en)}</p><p class="dp-ex">${esc(x.example)}</p></div>`).join('') + '</div>' : none('Chưa có dữ liệu.'), marks: [] }];
+    }
+    const ge = inEssay.filter(e => !LRC.includes(e.code) && e.code !== 'T');
+    return [{ k: 'err', t: 'Lỗi trong bài', n: ge.length, cards: ge.length ? '<div class="dp-cards">' + ge.map(err).join('') + '</div>' : none('Không có lỗi ngữ pháp hay dấu câu.'), marks: ge.map((e, i) => ({ q: e.quote, c: 'b', i, sure: true })) }];
+  }
+
+  const store = new Map(); let uid = 0;
+  /* st = {tab, view, rev}: kept by the caller so a redraw does not jump back */
+  function html(a, essay, st) {
+    if (!has(a)) return '';
+    try { return draw(a, essay, st); } catch (e) { return ''; }   /* '' → the caller shows the plain view */
+  }
+  function draw(a, essay, st) {
+    const key = 'dp' + (++uid); st = st || {}; if (!CR[st.tab]) st.tab = 'TF';
+    if (store.size > 5000) store.delete(store.keys().next().value);
+    store.set(key, { a, essay: String(essay || ''), st });
+    return `<div class="dp" data-dp="${key}">${inner(store.get(key))}</div>`;
+  }
+  function inner({ a, essay, st }) {
+    const sc = ((a.items || [])[0] || {}).scores || {}, cn = (a.crit_notes || []).find(x => x.c === st.tab) || {}, vs = views(a, st.tab), v = vs.find(x => x.k === st.view) || vs[0];
+    return `<div class="dp-tabs" role="tablist">${Object.keys(CR).map(c => `<button type="button" role="tab" data-tab="${c}" aria-selected="${c === st.tab}">${CR[c]} <b>${sc[c] ?? ''}</b></button>`).join('')}</div>`
+      + (cn.reason_vi ? `<p class="dp-why">${esc(cn.reason_vi)}</p>` : '')
+      + (st.tab === 'TF' && (a.task_points || []).length ? '<ul class="aws-tp dp-tp">' + a.task_points.map(t => `<li class="${t.met ? 'ok' : 'no'}">${t.met ? '✓' : '✗'} ${esc(t.point)}</li>`).join('') + '</ul>' : '')
+      + subs(a, st.tab)
+      + (vs.length > 1 ? `<div class="dp-views">${vs.map(x => `<button type="button" data-view="${x.k}" aria-pressed="${x === v}">${x.t}${x.n ? ` <span>${x.n}</span>` : ''}</button>`).join('')}</div>` : '')
+      + `<div class="dp-2"><div class="dp-essay"><span class="dp-lbl">Bài viết${v.marks.length ? ' ' + [['g', 'đúng, tốt'], ['m', 'cần chú ý'], ['b', 'cần sửa']].filter(([k]) => v.marks.some(m => m.c === k)).map(([k, t]) => `<i class="${k}">${t}</i>`).join('') : ''}</span><div class="dp-txt" tabindex="0">${paint(essay, v.marks)}</div></div>`
+      + `<div class="dp-side">${/dp-hid/.test(v.cards) ? `<div class="dp-self"><span>Tự sửa trước, rồi xem cách sửa.</span><button type="button" class="btn" data-rev aria-expanded="${!!st.rev}">${st.rev ? 'Ẩn cách sửa' : 'Xem cách sửa'}</button></div>` : ''}<div class="dp-body${st.rev ? ' rev' : ''}">${v.cards}</div></div></div>`;
+  }
+  function bind(root) {
+    if (!root || root.dpOn) return; root.dpOn = true;
+    const pick = e => {
+      const el = e.target.closest('.dp'); if (!el) return; const x = store.get(el.dataset.dp); if (!x) return;
+      const t = e.target.closest('[data-tab]'), w = e.target.closest('[data-view]'), r = e.target.closest('[data-rev]'), c = e.target.closest('[data-i]');
+      if (t || w || r) {
+        if (t) { x.st.tab = t.dataset.tab; x.st.view = null; } else if (w) x.st.view = w.dataset.view; else x.st.rev = !x.st.rev;
+        el.innerHTML = inner(x); const f = el.querySelector(t ? `[data-tab="${x.st.tab}"]` : w ? `[data-view="${x.st.view}"]` : '[data-rev]'); if (f) f.focus({ preventScroll: true }); return;
+      }
+      if (c) {   /* card ↔ words in the essay */
+        const i = c.dataset.i; el.querySelectorAll('[data-i]').forEach(n => n.classList.toggle('on', n.dataset.i === i));
+        const box = el.querySelector('.dp-txt'), m = box.querySelector(`[data-i="${i}"]`);
+        if (c.tagName === 'MARK') { const k = el.querySelector(`.dp-body [data-i="${i}"]`); if (k) k.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+        else if (m) {
+          box.scrollTo({ top: m.offsetTop - box.clientHeight / 3, behavior: 'smooth' });
+          const r = box.getBoundingClientRect(); if (r.bottom < 180) box.parentElement.scrollIntoView({ block: 'start', behavior: 'smooth' });   /* one column: the essay may be off the screen */
+        }
+      }
+    };
+    root.addEventListener('click', pick);
+    root.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.dp [data-i]')) { e.preventDefault(); pick(e); } });
+  }
+  return { has, html, bind };
+})();
+
+  AWE_DEEP.bind($('#t-list'));
+  const dpState = new Map();   /* open tab of each detailed essay */
   const openRows = new Set();   /* which dropdowns are open: kept when a row is redrawn */
   function markHtml(r) {
     const a = r.ai, v = r.review;
@@ -657,7 +843,9 @@
           + `<td data-l="Tổng"><b>${i.total}/${i.max}</b></td>${a.level === 'sentence' ? `<td data-l="Kết luận" class="${vc(i.verdict)}">${esc(i.verdict || '')}</td>` : ''}<td class="ev" data-l="Bằng chứng">${esc(i.evidence_vi || '')}</td></tr>`).join('')
         + '</tbody></table></div>';
       if ((a.gates || []).length) h += `<div class="gates"><b>Cổng chặn đã áp (rubric sheet 2):</b><ul>${a.gates.map(g => `<li>${esc(g.note || g.short || g.rule)}</li>`).join('')}</ul></div>`;
-      if (a.version >= 2) {
+      if (!dpState.has(r.id)) dpState.set(r.id, { rev: true });
+      const dh = AWE_DEEP.html(a, mainBox(r).text, dpState.get(r.id)), deep = !!dh; h += dh;
+      if (a.version >= 2 && !deep) {
         let w = '';
         if ((a.crit_notes || []).length) w += `<div><h5>Lý do từng tiêu chí</h5><ul>${a.crit_notes.map(c => `<li><b>${esc(c.c)} ${(a.items[0] || {}).scores ? a.items[0].scores[c.c] : ''}/${a.crit_max || 5}</b> · ${esc(c.reason_vi)}${(c.evidence || []).length ? ` <span class="q">“${c.evidence.map(esc).join('” · “')}”</span>` : ''}</li>`).join('')}</ul></div>`;
         if ((a.task_points || []).length) w += `<div><h5>Yêu cầu của đề${a.ideas_developed != null ? ` · ${a.ideas_developed} ý có giải thích + ví dụ` : ''}${a.words_counted != null && a.words_counted !== a.words ? ` · ${a.words_counted} từ được tính` : ''}</h5><ul>${a.task_points.map(t => `<li class="${t.met ? 'tp-ok' : 'tp-no'}">${t.met ? '✓' : '✗'} ${esc(t.point)}</li>`).join('')}</ul></div>`;
@@ -668,7 +856,7 @@
         }).join('');
         if (w) h += `<div class="why">${w}</div>`;
       }
-      if ((a.errors || []).length) h += '<ul class="errs">' + a.errors.map(e => `<li><span class="code">${esc(e.code)}</span>${e.label ? `<span class="code-l">${esc(e.label)}</span>` : ''}<del>${esc(e.quote)}</del> → <ins>${esc(e.correction)}</ins>${e.global ? '<span class="glob">lỗi cản trở nghĩa</span>' : ''}<br><span class="muted">${esc(e.explain_vi)}</span></li>`).join('') + '</ul>';
+      if ((a.errors || []).some(e => !deep || e.code === 'T')) h += '<ul class="errs">' + a.errors.filter(e => !deep || e.code === 'T').map(e => `<li><span class="code">${esc(e.code)}</span>${e.label ? `<span class="code-l">${esc(e.label)}</span>` : ''}<del>${esc(e.quote)}</del> → <ins>${esc(e.correction)}</ins>${e.global ? '<span class="glob">lỗi cản trở nghĩa</span>' : ''}<br><span class="muted">${esc(e.explain_vi)}</span></li>`).join('') + '</ul>';
       const ul = xs => (xs || []).length ? '<ul>' + xs.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '<p class="muted" style="margin:0">—</p>';
       h += `<div class="fb2"><div><h5>Làm tốt</h5>${ul(a.strengths_vi)}</div><div><h5>Việc cần làm tiếp</h5>${ul(a.fixes_vi)}</div><div><h5>Nhận xét chung</h5><p style="margin:0;font-size:.9em">${esc(a.comment_vi)}</p></div></div>`;
       if (a.rewrite) h += `<div><h5 style="margin:0 0 3px;font-size:.8em;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)">Bản sửa gợi ý</h5><div class="rew">${esc(a.rewrite)}</div></div>`;
